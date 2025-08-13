@@ -1,0 +1,192 @@
+body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+    
+    }
+
+    /* Navbar Style */
+/* Logo */
+.logo  {
+  font-size: 24px;
+  font-weight: bold;
+  color: #f8fbf8;
+
+}
+ img{
+   
+  margin: 5px;
+  width: 65px;
+}
+
+
+
+/* Navbar Style */
+.navbar {
+  background: linear-gradient(90deg, #ff1414 0%, #000 100%);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 48px;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+  flex-wrap: wrap;
+  transition: box-shadow 0.3s;
+}
+
+.navbar:hover {
+  box-shadow: 0 8px 32px rgba(255, 4, 4, 0.25);
+}
+
+
+
+/* Navigation Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(44,62,80,0.08);
+  background: none;
+  border: none;
+  box-shadow: none;
+  transition: 
+    color 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.nav-links li a:hover,
+.nav-links li a:focus {
+  color: #ff6f91;
+  box-shadow: none;
+  outline: none;
+  text-decoration: none;
+}
+
+.nav-links li a {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-links li a::after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 0;
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1), background 0.4s cubic-bezier(0.4,0,0.2,1);
+  position: absolute;
+  left: 18px;
+  bottom: -6px;
+  transform: none;
+  transform-origin: left;
+  z-index: 0;
+}
+
+.nav-links li a:hover::after,
+.nav-links li a:focus::after {
+  width: calc(100% - 36px);
+  background: linear-gradient(90deg, #ff1414 0%, #ff6f91 100%);
+}
+
+/* Hamburger Icon */
+.menu-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    margin-top: 20px;
+    gap: 20px;
+  }
+
+  .menu-toggle:checked ~ .nav-links {
+    display: flex;
+  }
+}
+
+
+
+    .contact-form {
+      background: #fff;
+      max-width: 500px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .contact-form h2 {
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: #333;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      resize: vertical;
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+    }
+
+    .form-group button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .form-group button:hover {
+      background-color: #0056b3;
+    }

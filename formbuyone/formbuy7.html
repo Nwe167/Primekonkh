@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Card</title>
+       <link rel="icon" type="icon" href="/team/img/iconprime-removebg-preview.png">
+
+ <style>
+    
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+}
+/* Logo */
+.logo  {
+  font-size: 24px;
+  font-weight: bold;
+  color: #f8fbf8;
+
+}
+ img{
+   
+  margin: 5px;
+  width: 65px;
+}
+
+
+
+/* Navbar Style */
+.navbar {
+  background: linear-gradient(90deg, #ff1414 0%, #000 100%);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 48px;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+  flex-wrap: wrap;
+  transition: box-shadow 0.3s;
+}
+
+.navbar:hover {
+  box-shadow: 0 8px 32px rgba(255, 4, 4, 0.25);
+}
+
+
+
+/* Navigation Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(44,62,80,0.08);
+  background: none;
+  border: none;
+  box-shadow: none;
+  transition: 
+    color 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.nav-links li a:hover,
+.nav-links li a:focus {
+  color: #ff6f91;
+  box-shadow: none;
+  outline: none;
+  text-decoration: none;
+}
+
+.nav-links li a {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-links li a::after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 0;
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1), background 0.4s cubic-bezier(0.4,0,0.2,1);
+  position: absolute;
+  left: 18px;
+  bottom: -6px;
+  transform: none;
+  transform-origin: left;
+  z-index: 0;
+}
+
+.nav-links li a:hover::after,
+.nav-links li a:focus::after {
+  width: calc(100% - 36px);
+  background: linear-gradient(90deg, #ff1414 0%, #ff6f91 100%);
+}
+
+
+/* Hamburger Icon */
+.menu-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    margin-top: 20px;
+    gap: 20px;
+  }
+
+  .menu-toggle:checked ~ .nav-links {
+    display: flex;
+  }
+}
+
+
+/* //// */
+.container {
+   filter: drop-shadow(rgb(91, 91, 91) 0px 0px 10px);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  display: flex;
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  max-width: 800px;
+  height: 500px;
+}
+.card-image:hover {
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
+  background-color: #1ac7ad;
+
+}
+
+.card-image {
+  flex: 1;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.card-image img {
+  width: 100%;
+  max-width: 250px;
+  transform: rotate(10deg);
+}
+
+.card-details {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-details h2 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+
+.category {
+  color: gray;
+  margin-bottom: 0.5rem;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+select {
+  padding: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.add-to-bag {
+  background-color: #f04901;
+  color: black;
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.buy-now {
+  background-color: white;
+  color: black;
+  border: 2px solid black;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+ </style>
+</head>
+<body>
+  <header>     <nav class="navbar">
+      <a href="/sample02/home01.html">
+
+      <div class="logo"><img src="/team/img/lgog.png" alt=""></div>
+    </a>
+  
+    <!-- Hamburger Toggle -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+    <label for="menu-toggle" class="hamburger">&#9776;</label>
+
+    <!-- Navigation Links -->
+    <ul class="nav-links">
+      <li><a href="/Prime/home.html"><i class="fa-solid fa-wine-bottle" ></i> Prime</a></li>
+      <li><a href="/Buy One/onePrime.html"><i class="fa-solid fa-cart-shopping" ></i>  Buy One</a></li>
+      <li><a href="/contect/contect.html"><i class="fa-solid fa-phone-volume" ></i> Contact</a></li>
+      <li><a href="/team/navbar.html"><i class="fa-solid fa-circle-user" ></i> Team</a></li>
+    </ul>
+  </nav>
+ </header>
+ <main class="container">
+
+   <div class="card">
+     <div class="card-image">
+       <img src="/imgcoke/14pg.png" alt="Sneakers">
+     </div>
+     <div class="card-details">
+       <h2>Prime</h2>
+       <p class="category">Drink's</p>
+       <p class="price">$19.99</p>
+ 
+       <select>
+         <option>Select </option>
+         <option> 1</option>
+         <option>2</option>
+         <option>3</option>
+         <option>4</option>
+         <option >5</option>
+       </select>
+ 
+       <div class="buttons">
+         <button class="add-to-bag">Add to Bag</button>
+         <a href="/payment/visa.html">
+
+           <button class="buy-now">Buy Now</button>
+         </a>
+       </div>
+     </div>
+   </div>
+ </main>
+</body>
+</html>
